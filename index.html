@@ -3172,20 +3172,50 @@
   requestAnimationFrame(tick);
 })();
 </script>
+<!-- 📲 PWA Install Button -->
+<button id="installBtn" style="display:none;position:fixed;top:12px;right:12px;z-index:99999;background:#f5c242;color:#000;padding:10px 16px;border:none;border-radius:8px;font-weight:800;font-family:sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.6);">
+  📲 Install App
+</button>
+
 <script>
 (function () {
-  try {
-    if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.getRegistrations().then(function (rs) {
-      var had = rs.length > 0; rs.forEach(function (r) { r.unregister(); });
-      if (!window.caches) return;
-      caches.keys().then(function (ks) {
-        ks.forEach(function (k) { caches.delete(k); });
-        if ((had || ks.length) && !sessionStorage.getItem('sk_clean')) { sessionStorage.setItem('sk_clean', '1'); location.reload(); }
-      });
+  // Service Worker register karo (unregister NAHI)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
-  } catch (e) {}
+  }
+
+  // Chrome ka install prompt capture karo
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById('installBtn');
+    if (btn) btn.style.display = 'block';
+  });
+
+  window.addEventListener('appinstalled', function () {
+    const btn = document.getElementById('installBtn');
+    if (btn) btn.style.display = 'none';
+    deferredPrompt = null;
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'installBtn') {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice.outcome === 'accepted') {
+          e.target.style.display = 'none';
+        }
+        deferredPrompt = null;
+      });
+    }
+  });
 })();
 </script>
+</body>
+</html>
 </body>
 </html>
