@@ -1,15 +1,15 @@
 {
   "name": "SKYFORCE: Rebel Heroes",
   "short_name": "Skyforce",
-  "description": "2D physics slingshot war game: 90 stages, Endless War and 2P Local Duel.",
-  "start_url": "./index.html",
+  "description": "2D physics slingshot war game",
+  "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#04060d",
-  "theme_color": "#04060d",
+  "theme_color": "#f5c242",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
