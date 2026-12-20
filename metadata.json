@@ -1,0 +1,6 @@
+{
+  "name": "Skyforce: Rebel Heroes",
+  "description": "A 2D physics-based slingshot game where you launch unlockable rebel heroes against a rogue warlord's robotic army across 30 stages and a final boss fight.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
